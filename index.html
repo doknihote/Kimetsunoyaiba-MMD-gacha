@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鬼滅の刃MMD動画ガチャ【超絶ドパガキMAX仕様】</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans JP / Dela Gothic One -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style id="dynamic-font-style">
+    :root {
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-impact: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
+    }
+  </style>
+  <style>
+    body {
+      font-family: var(--font-body);
+      background-color: #05050a;
+      color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    .font-impact {
+      font-family: var(--font-impact);
+    }
+
+    /* 市松模様×ネオンサイバー背景 */
+    .ichimatsu-bg {
+      background-color: #090314;
+      background-image:
+        linear-gradient(45deg, rgba(0, 255, 170, 0.16) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 255, 170, 0.16) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 0, 128, 0.16) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 0, 128, 0.16) 75%);
+      background-size: 60px 60px;
+      background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+      animation: bgScroll 8s linear infinite;
+    }
+
+    @keyframes bgScroll {
+      0% { background-position: 0 0, 0 30px, 30px -30px, -30px 0px; }
+      100% { background-position: 60px 60px, 60px 90px, 90px 30px, 30px 60px; }
+    }
+
+    /* 超巨大ド派手ボタン */
+    .gacha-btn {
+      background: linear-gradient(90deg, #ff007f, #ffae00, #00f2ff, #a855f7, #ff007f);
+      background-size: 400% 400%;
+      animation: rainbowGradient 1.4s ease infinite, pulseGlow 0.9s ease-in-out infinite alternate;
+      box-shadow: 0 0 35px #ff007f, 0 0 70px #ffae00, inset 0 0 20px rgba(255,255,255,0.75);
+      border: 4px solid #ffffff;
+      text-shadow: 0 3px 0 #000, 0 0 18px #000;
+      transition: transform 0.1s;
+    }
+    .gacha-btn:hover {
+      animation: rainbowGradient 0.6s ease infinite, btnShake 0.12s infinite;
+      transform: scale(1.07);
+      box-shadow: 0 0 55px #00f2ff, 0 0 100px #ff007f;
+    }
+    .gacha-btn:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes rainbowGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); filter: brightness(1.05); }
+      to { transform: scale(1.045); filter: brightness(1.35); }
+    }
+
+    @keyframes btnShake {
+      0% { transform: translate(3px, 2px) rotate(0deg) scale(1.07); }
+      25% { transform: translate(-3px, -3px) rotate(-1.5deg) scale(1.07); }
+      50% { transform: translate(-4px, 2px) rotate(1.5deg) scale(1.07); }
+      75% { transform: translate(3px, -2px) rotate(0deg) scale(1.07); }
+      100% { transform: translate(2px, 3px) rotate(-1.5deg) scale(1.07); }
+    }
+
+    /* 超絶ドパガキMAX 画面揺れアニメーション */
+    .shake-light { animation: shakeLight 0.14s infinite; }
+    .shake-heavy { animation: shakeHeavy 0.09s infinite; }
+
+    @keyframes shakeLight {
+      0% { transform: translate(4px, 3px) rotate(0.4deg); }
+      25% { transform: translate(-4px, -3px) rotate(-0.4deg); }
+      50% { transform: translate(-3px, 4px) rotate(0.3deg); }
+      75% { transform: translate(4px, -3px) rotate(-0.3deg); }
+      100% { transform: translate(2px, -4px) rotate(0deg); }
+    }
+
+    @keyframes shakeHeavy {
+      0% { transform: translate(12px, 9px) rotate(1.6deg) scale(1.02); }
+      20% { transform: translate(-12px, -9px) rotate(-2deg) scale(1.03); }
+      40% { transform: translate(-9px, 12px) rotate(1.5deg) scale(1.01); }
+      60% { transform: translate(12px, -8px) rotate(-1.5deg) scale(1.03); }
+      80% { transform: translate(-8px, -12px) rotate(2deg) scale(1.02); }
+      100% { transform: translate(9px, 8px) rotate(0deg) scale(1.01); }
+    }
+
+    /* 超絶ドパガキMAX 全画面フラッシュ・ポップ */
+    @keyframes superFlash {
+      0% { filter: brightness(1) saturate(1.2); }
+      20% { filter: brightness(2.6) saturate(2.4); }
+      50% { filter: brightness(1.3) saturate(1.7); }
+      80% { filter: brightness(2.1) saturate(2.1); }
+      100% { filter: brightness(1) saturate(1.2); }
+    }
+    .super-flash {
+      animation: superFlash 0.45s ease-out;
+    }
+
+    @keyframes dopagakiPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(255, 0, 128, 0.85)); }
+      50% { transform: scale(1.08) rotate(-1deg); filter: drop-shadow(0 0 32px rgba(0, 242, 255, 1)); }
+    }
+    .dopagaki-pulse {
+      animation: dopagakiPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes slotPop {
+      0% { transform: scale(1.42) rotate(-3deg); filter: brightness(2.2); }
+      55% { transform: scale(0.94) rotate(2deg); filter: brightness(1.4); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+    .slot-pop {
+      animation: slotPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 集中線（スピード線）エフェクト */
+    .speed-lines {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.22) 0deg 2.5deg,
+        transparent 2.5deg 10deg
+      );
+      animation: rotateLines 2.8s linear infinite;
+    }
+    .speed-lines-gold {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 215, 0, 0.55) 0deg 3deg,
+        rgba(255, 0, 128, 0.35) 3deg 6deg,
+        transparent 6deg 12deg
+      );
+      animation: rotateLines 1.2s linear infinite;
+    }
+    .speed-lines-danger {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 0, 0, 0.65) 0deg 4deg,
+        transparent 4deg 9deg
+      );
+      animation: rotateLines 0.55s linear infinite;
+    }
+
+    @keyframes rotateLines {
+      from { transform: translate(-50%, -50%) rotate(0deg) scale(1.65); }
+      to { transform: translate(-50%, -50%) rotate(360deg) scale(1.65); }
+    }
+
+    /* 危険警告テープ（黄黒ストライプ） */
+    .warning-tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        #facc15,
+        #facc15 24px,
+        #111827 24px,
+        #111827 48px
+      );
+      background-size: 68px 68px;
+      animation: tapeMove 0.45s linear infinite;
+      box-shadow: 0 0 28px rgba(255, 0, 0, 0.95);
+    }
+
+    @keyframes tapeMove {
+      from { background-position: 0 0; }
+      to { background-position: 68px 0; }
+    }
+
+    /* 危険時の赤点滅オーバーレイ */
+    .danger-flash {
+      animation: redFlash 0.18s infinite alternate;
+    }
+    @keyframes redFlash {
+      from { background-color: rgba(180, 0, 0, 0.18); }
+      to { background-color: rgba(255, 0, 0, 0.65); }
+    }
+
+    /* 大当たり虹色後光 */
+    .jackpot-aura {
+      background: conic-gradient(from 0deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff0000);
+      animation: spinSlow 1.4s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 巨大カウントダウン数字 */
+    .countdown-huge {
+      font-size: clamp(90px, 22vw, 180px);
+      line-height: 1;
+      text-shadow: 0 0 30px currentColor, 0 8px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000;
+      animation: countPop 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    }
+    @keyframes countPop {
+      0% { transform: scale(1.42) rotate(-2deg); opacity: 1; }
+      100% { transform: scale(0.95) rotate(1deg); opacity: 0.92; }
+    }
+
+    .roulette-box {
+      box-shadow: 0 0 40px #00f2ff, inset 0 0 30px rgba(0, 242, 255, 0.6);
+    }
+
+    /* スロット図柄の色・装飾 */
+    .slot-reel {
+      background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 242, 255, 0.45);
+    }
+    .slot-sym-red {
+      color: #ff2e4c;
+      text-shadow: 0 0 22px rgba(255, 46, 76, 0.95), 0 3px 0 #000;
+    }
+    .slot-sym-blue {
+      color: #38bdf8;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.95), 0 3px 0 #000;
+    }
+    .slot-sym-rainbow {
+      background: linear-gradient(90deg, #ff0040, #ffae00, #ffee00, #00ff88, #00f2ff, #a855f7, #ff0040);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowGradient 0.9s linear infinite;
+      filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.95));
+    }
+    .slot-sym-death {
+      color: #dc2626;
+      text-shadow: 0 0 20px #7f1d1d, 0 0 36px #ff0000, 0 4px 0 #000;
+      filter: contrast(1.5);
+    }
+    .slot-locked {
+      border-color: #facc15 !important;
+      box-shadow: inset 0 0 20px rgba(250, 204, 21, 0.35), 0 0 36px rgba(250, 204, 21, 0.9) !important;
+    }
+
+    /* ===== リーチ演出 (6秒ロング・4種類：雷鳴 / 紅蓮炎 / 極虹覚醒 / 危険) ===== */
+    @keyframes reach-lightning-flash {
+      0%, 100% { opacity: 0; }
+      10%, 30%, 50% { opacity: 0.92; background: rgba(0, 240, 255, 0.38); }
+      20%, 40% { opacity: 0.14; }
+    }
+    @keyframes reach-flame-rise {
+      0% { background-position: 0% 100%; opacity: 0.5; }
+      50% { background-position: 0% 0%; opacity: 0.95; }
+      100% { background-position: 0% 100%; opacity: 0.5; }
+    }
+    @keyframes reach-rainbow-spin {
+      0% { filter: hue-rotate(0deg) brightness(1.15); }
+      100% { filter: hue-rotate(360deg) brightness(1.45); }
+    }
+    @keyframes reach-banner-pop {
+      0% { transform: scale(2.8) rotate(-8deg); opacity: 0; }
+      8% { transform: scale(0.96) rotate(-2deg); opacity: 1; }
+      88% { transform: scale(1.07) rotate(-2deg); opacity: 1; }
+      100% { transform: scale(1.35) rotate(0deg); opacity: 0; }
+    }
+    #reach-fx-layer {
+      pointer-events: none;
+    }
+    .reach-type-lightning #reach-fx-layer {
+      animation: reach-lightning-flash 0.45s infinite;
+      box-shadow: inset 0 0 140px rgba(0, 240, 255, 0.95);
+    }
+    .reach-type-flame #reach-fx-layer {
+      background: linear-gradient(0deg, rgba(255, 50, 0, 0.85) 0%, rgba(255, 160, 0, 0.38) 45%, transparent 100%);
+      background-size: 100% 200%;
+      animation: reach-flame-rise 0.6s infinite;
+      box-shadow: inset 0 -70px 120px rgba(255, 60, 0, 0.95);
+    }
+    .reach-type-rainbow #reach-fx-layer {
+      background: conic-gradient(from 0deg, rgba(255,0,0,0.5), rgba(255,200,0,0.5), rgba(0,255,150,0.5), rgba(0,150,255,0.5), rgba(200,0,255,0.5), rgba(255,0,0,0.5));
+      animation: reach-rainbow-spin 0.9s linear infinite;
+      box-shadow: inset 0 0 160px rgba(255, 255, 255, 0.9);
+    }
+    @keyframes reach-danger-pulse {
+      0%, 100% {
+        background: radial-gradient(circle at center, rgba(120, 0, 0, 0.2) 30%, rgba(180, 0, 0, 0.9) 100%);
+        opacity: 0.8;
+      }
+      50% {
+        background: radial-gradient(circle at center, rgba(255, 0, 0, 0.42) 20%, rgba(20, 0, 0, 0.98) 100%);
+        opacity: 1;
+      }
+    }
+    .reach-type-danger #reach-fx-layer {
+      animation: reach-danger-pulse 0.35s infinite;
+      box-shadow: inset 0 0 170px rgba(255, 0, 0, 1);
+    }
+    .reach-banner-anim {
+      animation: reach-banner-pop 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    input[type="range"] {
+      accent-color: #ff007f;
+    }
+
+    /* ================= パフォーマンス設定 ================= */
+    body.no-glow .backdrop-blur-md {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.no-glow #top-screen,
+    body.no-glow .gacha-btn,
+    body.no-glow .roulette-box,
+    body.no-glow .warning-tape,
+    body.no-glow #result-badge,
+    body.no-glow #cancel-redirect-btn,
+    body.no-glow #go-now-btn,
+    body.no-glow #danger-modal-card,
+    body.no-glow #reach-fx-layer {
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    body.no-motion.ichimatsu-bg,
+    body.no-motion .ichimatsu-bg,
+    body.no-motion #stage-speed-lines,
+    body.no-motion .shake-light,
+    body.no-motion .shake-heavy,
+    body.no-motion #jackpot-aura,
+    body.no-motion .warning-tape,
+    body.no-motion .gacha-btn,
+    body.no-motion .countdown-huge,
+    body.no-motion .dopagaki-pulse {
+      animation: none !important;
+    }
+    body.perf-balanced #stage-speed-lines { opacity: 0.4 !important; }
+    body.perf-lite .animate-bounce,
+    body.perf-lite .animate-pulse { animation: none !important; }
+    body.perf-lite #fx-canvas { display: none !important; }
+  </style>
+</head>
+<body class="ichimatsu-bg min-h-screen flex flex-col items-center justify-center p-4 perf-full">
+  <!-- 紙吹雪（Confetti）用キャンバス -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 右上コントロール（言語切替・ミュート） -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <select id="lang-select" aria-label="Language" class="bg-black/80 border-2 border-pink-400 text-pink-200 px-2.5 py-2 rounded-full font-bold text-xs sm:text-sm outline-none cursor-pointer hover:bg-pink-500/20 transition">
+      <option value="ja" class="bg-gray-900 text-white">🇯🇵 日本語</option>
+      <option value="en" class="bg-gray-900 text-white">🇺🇸 English</option>
+      <option value="zh" class="bg-gray-900 text-white">🇨🇳 中文</option>
+      <option value="ko" class="bg-gray-900 text-white">🇰🇷 한국어</option>
+    </select>
+    <button id="mute-btn" type="button" class="bg-black/80 border-2 border-cyan-400 text-cyan-200 px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1 hover:bg-cyan-400 hover:text-black transition cursor-pointer">
+      <span id="mute-icon">🔊</span>
+      <span id="mute-text">音ON</span>
+    </button>
+  </div>
+
+  <!-- ================= トップ画面（設定パネル） ================= -->
+  <main id="top-screen" class="relative z-10 w-full max-w-2xl bg-black/80 backdrop-blur-md border-4 border-pink-500 rounded-3xl p-5 sm:p-8 shadow-[0_0_50px_rgba(255,0,128,0.65)] my-6">
+    <div class="text-center mb-6">
+      <div id="ui-subtitle" class="inline-block dopagaki-pulse bg-gradient-to-r from-yellow-400 via-pink-500 to-cyan-400 text-black font-impact text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+        ⚡ 超絶ドパガキMAX仕様 ⚡
+      </div>
+      <h1 id="ui-title" class="font-impact dopagaki-pulse text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-yellow-300 to-pink-400 drop-shadow-[0_3px_0_#000] leading-tight">
+        鬼滅の刃MMD動画ガチャ
+      </h1>
+    </div>
+
+    <!-- YouTube APIキー設定 -->
+    <div class="bg-gray-900/90 border-2 border-cyan-500/70 rounded-2xl p-4 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <label id="ui-api-label" for="api-key-input" class="text-sm font-bold text-cyan-300">
+          🔑 YouTube Data API v3 キー
+        </label>
+        <label class="flex items-center gap-2 text-xs font-bold text-yellow-300 cursor-pointer">
+          <input id="demo-mode-toggle" type="checkbox" class="w-4 h-4 accent-yellow-400" />
+          <span id="ui-demo-label">デモモード（キー不要）</span>
+        </label>
+      </div>
+      <div class="flex gap-2 mb-2">
+        <input
+          id="api-key-input"
+          type="password"
+          placeholder="AIzaSy...（空欄なら自動でデモ動画を使用）"
+          class="flex-1 bg-black/80 border-2 border-gray-600 focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none"
+        />
+        <button id="toggle-key-vis" type="button" class="bg-gray-800 hover:bg-gray-700 border border-gray-500 text-xs font-bold px-3 rounded-xl cursor-pointer">
+          表示
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="api-status" class="text-gray-400">未設定（自動でデモ動画にフォールバック）</span>
+        <button id="refresh-cache-btn" type="button" class="text-cyan-300 hover:text-cyan-200 underline font-bold cursor-pointer">
+          動画リスト再取得 🔄
+        </button>
+      </div>
+    </div>
+
+    <!-- ガチャ設定スライダー（①・②） -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+      <div class="bg-gray-900/90 border-2 border-yellow-500/70 rounded-2xl p-4">
+        <div class="flex justify-between items-center mb-2">
+          <span id="ui-countdown-label" class="text-sm font-bold text-yellow-300">① 自動転送カウントダウン</span>
+          <span class="font-impact text-2xl text-yellow-200"><span id="countdown-val">5</span><span id="ui-sec-unit">秒</span></span>
+        </div>
+        <input id="countdown-slider" type="range" min="3" max="10" value="5" class="w-full h-3 rounded-lg cursor-pointer" />
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span id="ui-countdown-min">3秒 (爆速)</span><span id="ui-countdown-max">10秒 (余裕)</span>
+        </div>
+      </div>
+
+      <div class="bg-gray-900/90 border-2 border-red-500/70 rounded-2xl p-4">
+        <div class="flex justify-between items-center mb-2">
+          <span id="ui-danger-label" class="text-sm font-bold text-red-400">② 危険(NotMMD)確率</span>
+          <span class="font-impact text-2xl text-red-300"><span id="danger-prob-val">10</span>%</span>
+        </div>
+        <input id="danger-prob-slider" type="range" min="0" max="50" value="10" class="w-full h-3 rounded-lg cursor-pointer" />
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span id="ui-danger-min">0% (安全)</span><span id="ui-danger-max">50% (地獄)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 抽選形式切替（ルーレット / スロット） -->
+    <div class="bg-gray-900/90 border-2 border-pink-500/70 rounded-2xl p-4 mb-4">
+      <div id="ui-draw-mode-label" class="text-sm font-bold text-pink-300 mb-2">🎲 抽選形式</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-draw-mode="roulette" class="draw-mode-btn py-2.5 px-3 rounded-xl border-2 border-cyan-400 bg-cyan-950/60 text-sm font-bold text-white transition cursor-pointer">
+          <span id="ui-mode-roulette">🎡 ルーレット形式</span>
+        </button>
+        <button type="button" data-draw-mode="slot" class="draw-mode-btn py-2.5 px-3 rounded-xl border-2 border-gray-600 bg-black/70 text-sm font-bold text-gray-300 hover:border-pink-400 transition cursor-pointer">
+          <span id="ui-mode-slot">🎰 スロット形式</span>
+        </button>
+      </div>
+      <div class="mt-3 pt-3 border-t border-pink-500/40">
+        <div class="flex justify-between items-center mb-1.5">
+          <span id="ui-slot-win-label" class="text-xs sm:text-sm font-bold text-pink-200">③ スロット当選確率（図柄揃い）</span>
+          <span class="font-impact text-xl sm:text-2xl text-pink-300"><span id="slot-win-prob-val">5</span>%</span>
+        </div>
+        <input id="slot-win-prob-slider" type="range" min="5" max="100" value="5" class="w-full h-3 rounded-lg cursor-pointer" />
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span id="ui-slot-win-min">5% (デフォルト)</span><span id="ui-slot-win-max">100% (当選確実)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NotMMD チャンネル限定設定 -->
+    <div class="bg-gray-900/90 border-2 border-red-500/50 rounded-2xl p-4 mb-4">
+      <label class="flex items-start sm:items-center gap-3 cursor-pointer">
+        <input id="restrict-channels-toggle" type="checkbox" class="w-5 h-5 mt-0.5 sm:mt-0 accent-red-500 shrink-0 cursor-pointer" />
+        <div>
+          <div id="ui-restrict-title" class="text-sm font-bold text-red-300">
+            🔒 NotMMDを「アニプレックス チャンネル」と「Tomo Hayabusa」に限定する
+          </div>
+          <div id="ui-restrict-desc" class="text-xs text-gray-400 mt-0.5">
+            ONにすると、危険枠（NotMMD）は上記2チャンネルの鬼滅の刃ゲーム関連動画のみが出現します（無限城編などの特報は除外）。
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <!-- パフォーマンス設定 -->
+    <div class="bg-gray-900/90 border-2 border-purple-500/60 rounded-2xl p-4 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span id="ui-perf-title" class="text-sm font-bold text-purple-300">⚡ 動作モード（演出の重さ）</span>
+        <button id="perf-detail-toggle" type="button" class="text-xs text-cyan-300 hover:text-cyan-200 underline font-bold cursor-pointer">
+          詳細設定を開く ▼
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-perf="full" class="perf-mode-btn py-2 px-2 rounded-xl border-2 border-purple-400 bg-purple-950/80 text-xs sm:text-sm font-bold text-white transition cursor-pointer">
+          🔥 <span id="ui-perf-full">フル</span><br /><span id="ui-perf-full-sub" class="text-[10px] font-normal opacity-80">ドパガキ全開</span>
+        </button>
+        <button type="button" data-perf="balanced" class="perf-mode-btn py-2 px-2 rounded-xl border-2 border-gray-600 bg-black/70 text-xs sm:text-sm font-bold text-gray-300 transition cursor-pointer">
+          ⚖️ <span id="ui-perf-bal">標準</span><br /><span id="ui-perf-bal-sub" class="text-[10px] font-normal opacity-80">バランス</span>
+        </button>
+        <button type="button" data-perf="lite" class="perf-mode-btn py-2 px-2 rounded-xl border-2 border-gray-600 bg-black/70 text-xs sm:text-sm font-bold text-gray-300 transition cursor-pointer">
+          🍃 <span id="ui-perf-lite">軽量</span><br /><span id="ui-perf-lite-sub" class="text-[10px] font-normal opacity-80">サクサク動作</span>
+        </button>
+      </div>
+      <div id="perf-detail-panel" class="hidden mt-3 pt-3 border-t border-gray-700 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <label class="flex items-center gap-2 bg-black/60 border border-gray-700 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" id="opt-particles" class="w-4 h-4 accent-purple-500" checked />
+          <span id="ui-opt-particles" class="font-bold text-gray-200">紙吹雪・粒子</span>
+        </label>
+        <label class="flex items-center gap-2 bg-black/60 border border-gray-700 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" id="opt-motion" class="w-4 h-4 accent-purple-500" checked />
+          <span id="ui-opt-motion" class="font-bold text-gray-200">画面揺れ・回転</span>
+        </label>
+        <label class="flex items-center gap-2 bg-black/60 border border-gray-700 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" id="opt-glow" class="w-4 h-4 accent-purple-500" checked />
+          <span id="ui-opt-glow" class="font-bold text-gray-200">発光・ぼかし</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- カスタム効果音設定パネル -->
+    <details id="custom-sfx-details" class="bg-gray-900/90 border-2 border-cyan-500/60 rounded-2xl p-4 mb-5 group">
+      <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+        <span id="ui-sfx-title" class="text-sm font-bold text-cyan-300">🎵 カスタム効果音設定（MP3 / WAV / OGG対応）</span>
+        <span id="ui-sfx-toggle-hint" class="text-xs text-cyan-200 underline font-bold">開く ▼</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-gray-700 space-y-2.5 text-xs">
+        <p id="ui-sfx-note" class="text-gray-400 leading-relaxed">※手元の効果音ファイルを選択して変更できます。ブラウザに自動保存されます。</p>
+        <div id="custom-sfx-list" class="space-y-2">
+          <!-- JSで自動生成 -->
+        </div>
+      </div>
+    </details>
+
+    <!-- リーチ演出画像設定パネル -->
+    <details id="reach-img-details" class="bg-gray-900/90 border-2 border-purple-500/60 rounded-2xl p-4 mb-5 group">
+      <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+        <span id="ui-reach-img-title" class="text-sm font-bold text-purple-300">🖼️ リーチ画像設定（チャンス！・激アツ・危険など）</span>
+        <span id="ui-reach-img-toggle-hint" class="text-xs text-purple-200 underline font-bold">開く ▼</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-gray-700 space-y-3 text-xs">
+        <label class="flex items-center gap-2.5 bg-black/70 border border-purple-500/50 rounded-xl p-3 cursor-pointer">
+          <input id="reach-img-enabled-toggle" type="checkbox" class="w-4 h-4 accent-purple-500 cursor-pointer" checked />
+          <span id="ui-reach-img-enabled" class="font-bold text-purple-200">リーチ画像を表示する</span>
+        </label>
+        <div id="reach-img-list" class="space-y-2"></div>
+      </div>
+    </details>
+
+    <!-- リーチボイス設定パネル -->
+    <details id="reach-voice-details" class="bg-gray-900/90 border-2 border-emerald-500/60 rounded-2xl p-4 mb-5 group">
+      <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+        <span id="ui-reach-voice-title" class="text-sm font-bold text-emerald-300">🎤 リーチボイス設定（予感〜FEVER・危険）</span>
+        <span id="ui-reach-voice-toggle-hint" class="text-xs text-emerald-200 underline font-bold">開く ▼</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-gray-700 space-y-3 text-xs">
+        <label class="flex items-center gap-2.5 bg-black/70 border border-emerald-500/50 rounded-xl p-3 cursor-pointer">
+          <input id="reach-voice-enabled-toggle" type="checkbox" class="w-4 h-4 accent-emerald-500 cursor-pointer" checked />
+          <span id="ui-reach-voice-enabled" class="font-bold text-emerald-200">リーチボイスを再生する</span>
+        </label>
+        <div id="reach-voice-list" class="space-y-2"></div>
+      </div>
+    </details>
+
+    <!-- フォント設定パネル -->
+    <details id="font-settings-details" class="bg-gray-900/90 border-2 border-amber-500/60 rounded-2xl p-4 mb-5 group">
+      <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+        <span id="ui-font-title" class="text-sm font-bold text-amber-300">🔤 フォント設定</span>
+        <span id="ui-font-toggle-hint" class="text-xs text-amber-200 underline font-bold">開く ▼</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-gray-700 space-y-3 text-xs">
+        <div class="bg-black/60 border border-amber-500/40 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-amber-200">① 本文フォント</div>
+            <div id="font-body-status" class="text-[11px] text-gray-400 truncate">Noto Sans JP</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <select id="font-body-select" class="bg-gray-900 border border-amber-400/70 text-white rounded-lg px-2 py-1.5 text-xs outline-none cursor-pointer">
+              <option value="Noto Sans JP">Noto Sans JP</option>
+              <option value="Dela Gothic One">Dela Gothic One</option>
+              <option value="custom">カスタム</option>
+            </select>
+            <label class="bg-amber-800/80 hover:bg-amber-700 border border-amber-400 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+              <span>アップロード</span>
+              <input id="font-body-input" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+            </label>
+            <button id="font-body-reset" type="button" class="bg-gray-800 hover:bg-gray-700 border border-gray-500 text-gray-200 font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">↩ 戻す</button>
+          </div>
+        </div>
+        <div class="bg-black/60 border border-amber-500/40 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-amber-200">② 見出し・演出フォント</div>
+            <div id="font-impact-status" class="text-[11px] text-gray-400 truncate">Dela Gothic One</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <select id="font-impact-select" class="bg-gray-900 border border-amber-400/70 text-white rounded-lg px-2 py-1.5 text-xs outline-none cursor-pointer">
+              <option value="Dela Gothic One">Dela Gothic One</option>
+              <option value="Noto Sans JP">Noto Sans JP</option>
+              <option value="custom">カスタム</option>
+            </select>
+            <label class="bg-amber-800/80 hover:bg-amber-700 border border-amber-400 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+              <span>アップロード</span>
+              <input id="font-impact-input" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+            </label>
+            <button id="font-impact-reset" type="button" class="bg-gray-800 hover:bg-gray-700 border border-gray-500 text-gray-200 font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">↩ 戻す</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div id="message-box" class="hidden mb-4 p-3 rounded-xl text-sm font-bold text-center border-2"></div>
+
+    <button id="spin-btn" type="button" class="gacha-btn w-full py-6 sm:py-7 rounded-2xl font-impact text-3xl sm:text-4xl text-white tracking-wider cursor-pointer">
+      🎰 ガチャを回す！！
+    </button>
+  </main>
+
+  <!-- ================= 全画面ガチャ実行ステージ ================= -->
+  <section id="stage-screen" class="hidden fixed inset-0 z-40 overflow-y-auto overflow-x-hidden flex flex-col items-center justify-center bg-black">
+    <div id="stage-bg" class="fixed inset-0 bg-gradient-to-br from-purple-950 via-black to-indigo-950 transition-colors duration-300"></div>
+    <div id="stage-speed-lines" class="fixed top-1/2 left-1/2 w-[180vmax] h-[180vmax] speed-lines opacity-75 pointer-events-none"></div>
+    <div id="stage-danger-flash" class="hidden fixed inset-0 danger-flash pointer-events-none z-10"></div>
+
+    <!-- リーチ演出オーバーレイ -->
+    <div id="reach-fx-layer" class="hidden fixed inset-0 z-20 pointer-events-none"></div>
+    <div id="reach-banner" class="hidden fixed inset-0 z-30 flex flex-col items-center justify-center pointer-events-none gap-4 px-4">
+      <img id="reach-banner-img" src="" alt="" class="hidden max-w-[85vw] max-h-[38vh] rounded-2xl border-4 border-white shadow-2xl object-contain" />
+      <div id="reach-banner-text" class="font-impact text-6xl sm:text-9xl tracking-wider px-10 py-4 rounded-3xl border-4 border-white shadow-2xl">
+        リーチ!!
+      </div>
+    </div>
+
+    <!-- 危険警告テープ -->
+    <div id="danger-tape-top" class="hidden fixed top-0 left-0 right-0 h-10 sm:h-12 warning-tape z-30 flex items-center justify-center overflow-hidden">
+      <span id="ui-tape-top" class="bg-black text-yellow-400 font-impact px-4 py-0.5 text-sm sm:text-lg tracking-widest animate-pulse">⚠ WARNING // 危険：非MMD動画検出 // DANGER ⚠</span>
+    </div>
+    <div id="danger-tape-bottom" class="hidden fixed bottom-0 left-0 right-0 h-10 sm:h-12 warning-tape z-30 flex items-center justify-center overflow-hidden">
+      <span id="ui-tape-bottom" class="bg-black text-yellow-400 font-impact px-4 py-0.5 text-sm sm:text-lg tracking-widest animate-pulse">⚠ 緊急避難推奨 // 強制転送シークエンス発動中 ⚠</span>
+    </div>
+
+    <button id="back-btn" type="button" class="fixed top-4 left-4 z-50 bg-black/80 border-2 border-white/60 text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-white hover:text-black transition cursor-pointer">
+      ← 設定に戻る
+    </button>
+
+    <div id="stage-content" class="relative z-20 w-full max-w-3xl px-4 py-16 flex flex-col items-center text-center">
+      <!-- ① ルーレット / スロット抽選表示 -->
+      <div id="roulette-container" class="w-full flex flex-col items-center">
+        <div id="ui-roulette-title" class="font-impact dopagaki-pulse text-2xl sm:text-4xl text-yellow-300 mb-4 tracking-widest drop-shadow-[0_3px_0_#000]">
+          ⚡ 運命の抽選中... ⚡
+        </div>
+        <div id="roulette-box" class="roulette-box w-full max-w-xl h-40 sm:h-52 bg-black/90 border-4 border-cyan-400 rounded-3xl flex items-center justify-center overflow-hidden relative">
+          <div id="roulette-text" class="font-impact text-5xl sm:text-7xl tracking-wider transition-transform duration-75">MMD</div>
+        </div>
+        <div id="slot-container" class="hidden w-full max-w-2xl grid grid-cols-3 gap-3 sm:gap-5">
+          <div id="slot-reel-0" class="slot-reel h-40 sm:h-56 border-4 border-cyan-400 rounded-3xl flex items-center justify-center overflow-hidden">
+            <span id="slot-sym-0" class="font-impact text-6xl sm:text-9xl slot-sym-red">1</span>
+          </div>
+          <div id="slot-reel-1" class="slot-reel h-40 sm:h-56 border-4 border-cyan-400 rounded-3xl flex items-center justify-center overflow-hidden">
+            <span id="slot-sym-1" class="font-impact text-6xl sm:text-9xl slot-sym-rainbow">7</span>
+          </div>
+          <div id="slot-reel-2" class="slot-reel h-40 sm:h-56 border-4 border-cyan-400 rounded-3xl flex items-center justify-center overflow-hidden">
+            <span id="slot-sym-2" class="font-impact text-6xl sm:text-9xl slot-sym-blue">4</span>
+          </div>
+        </div>
+        <p id="roulette-sub" class="text-cyan-200 font-bold mt-4 text-sm sm:text-base">データ取得＆超高速回転中！</p>
+      </div>
+
+      <!-- ② 結果発表コンテナ -->
+      <div id="result-container" class="hidden w-full flex flex-col items-center">
+        <div id="result-badge" class="font-impact dopagaki-pulse text-2xl sm:text-4xl px-6 py-2 rounded-full border-4 mb-4 shadow-2xl">
+          MMD確定！！
+        </div>
+        <h2 id="video-title" class="font-impact text-2xl sm:text-4xl leading-snug mb-2 drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
+          動画タイトル
+        </h2>
+        <div id="video-channel" class="text-sm sm:text-base font-bold text-gray-200 bg-black/60 px-4 py-1 rounded-full mb-4">
+          チャンネル名
+        </div>
+        <div class="relative mb-5 w-full max-w-xl">
+          <div id="jackpot-aura" class="hidden absolute -inset-3 rounded-3xl jackpot-aura blur-sm opacity-95"></div>
+          <img
+            id="video-thumb"
+            src="https://placehold.co/1920x1080/111827/ffffff?text=Loading"
+            alt="動画サムネイル"
+            class="relative w-full rounded-2xl border-4 border-white shadow-2xl object-cover aspect-video"
+            onerror="this.src='https://placehold.co/1920x1080/111827/ffffff?text=YouTube+Video';"
+          />
+        </div>
+        <div class="my-2">
+          <div id="ui-redirect-label" class="text-xs sm:text-sm font-bold tracking-widest text-yellow-200 mb-1">YouTube自動転送まで</div>
+          <div id="countdown-huge" class="countdown-huge font-impact text-cyan-300">5</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-4 w-full">
+          <button id="cancel-redirect-btn" type="button" class="flex-1 min-w-[180px] bg-red-600 hover:bg-red-500 border-4 border-yellow-300 text-white font-impact text-xl py-4 px-6 rounded-2xl shadow-[0_0_30px_rgba(255,0,0,0.9)] transition transform hover:scale-105 cursor-pointer">
+            🛑 緊急停止
+          </button>
+          <a id="go-now-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[180px] gacha-btn text-white font-impact text-xl py-4 px-6 rounded-2xl text-center">
+            🚀 今すぐ見る
+          </a>
+        </div>
+        <button id="retry-btn" type="button" class="mt-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 border-2 border-white text-white font-bold px-8 py-3 rounded-full shadow-lg transition cursor-pointer">
+          🔁 もう一回ガチャを回す！
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NotMMD 危険確認モーダル（超絶ド派手・ドパガキ風） ================= -->
+  <div
+    id="danger-confirm-modal"
+    class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="danger-modal-card" class="relative w-full max-w-xl bg-gradient-to-br from-red-950 via-black to-yellow-950 border-4 border-yellow-300 rounded-3xl overflow-hidden shadow-[0_0_70px_rgba(255,0,0,1),0_0_120px_rgba(250,204,21,0.75)] shake-light">
+      <div class="warning-tape h-10 flex items-center justify-center">
+        <span class="bg-black text-yellow-300 font-impact text-xs sm:text-sm px-4 py-0.5 tracking-widest border border-yellow-300">
+          ⚠ ULTIMATE DANGER // 最終警告確認 ⚠
+        </span>
+      </div>
+      <div class="p-6 sm:p-8 text-center">
+        <div class="inline-block dopagaki-pulse bg-red-600 border-2 border-yellow-300 text-yellow-200 font-impact text-xs sm:text-sm px-4 py-1 rounded-full mb-3">
+          🚨 ALERT: NOT MMD DETECTED 🚨
+        </div>
+        <h3 id="danger-modal-title" class="font-impact dopagaki-pulse text-3xl sm:text-4xl text-yellow-300 mb-3 drop-shadow-[0_4px_0_#000]">
+          本当に視聴しますか！？
+        </h3>
+        <p class="text-sm sm:text-base font-bold text-red-300 leading-relaxed mb-3">
+          この動画は <span class="text-yellow-300 underline font-impact">NotMMD（鬼滅ゲーム危険枠）</span> です！
+        </p>
+        <p id="danger-modal-video-title" class="text-xs sm:text-sm text-white font-bold bg-black/80 border-2 border-red-500 rounded-2xl p-3.5 mb-6 break-words shadow-inner">
+          動画タイトル
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="danger-modal-stop-btn"
+            type="button"
+            class="flex-1 bg-red-600 hover:bg-red-500 border-4 border-yellow-300 text-white font-impact text-xl py-3.5 px-4 rounded-2xl shadow-[0_0_25px_rgba(255,0,0,0.9)] transition hover:scale-105 cursor-pointer"
+          >
+            🛑 緊急停止
+          </button>
+          <a
+            id="danger-modal-proceed-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-600 text-black border-4 border-white font-impact text-xl py-3.5 px-4 rounded-2xl shadow-[0_0_25px_rgba(250,204,21,0.9)] transition hover:scale-105 text-center"
+          >
+            ⚠ 突撃して見る
+          </a>
+        </div>
+      </div>
+      <div class="warning-tape h-10 flex items-center justify-center">
+        <span class="bg-black text-yellow-300 font-impact text-xs sm:text-sm px-4 py-0.5 tracking-widest border border-yellow-300">
+          ⚠ KEEP OUT // 自己責任エリア ⚠
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEMO_MMD_VIDEOS = [
+      {
+        id: 'dQw4w9WgXcQ',
+        title: '【鬼滅の刃MMD】竈門炭治郎＆禰豆子で「千本桜」超高画質ダンス【1080p】',
+        channelTitle: '鬼滅MMDラボ',
+        thumbnail: 'https://placehold.co/1920x1080/0891b2/ffffff?text=Kimetsu+MMD+1080p',
+        isJackpot: false,
+      },
+      {
+        id: 'kJQP7kiw5Fk',
+        title: '【鬼滅の刃MMD】胡蝶しのぶ・冨岡義勇で「極楽浄土」優雅に舞ってみた',
+        channelTitle: 'きめっちゃんねる',
+        thumbnail: 'https://placehold.co/1920x1080/d97706/ffffff?text=JACKPOT+Kimechannel',
+        isJackpot: true,
+      },
+    ];
+
+    const DEMO_NOT_MMD_VIDEOS = [
+      {
+        id: 'M7lc1UVf-VE',
+        title: '【公式】「鬼滅の刃 目指せ！最強隊士！」発売日告知トレーラー',
+        channelTitle: 'アニプレックス チャンネル',
+        thumbnail: 'https://placehold.co/1920x1080/991b1b/fde047?text=DANGER+GAME+PV',
+        isJackpot: false,
+      },
+      {
+        id: 'ScMzIvxBSi4',
+        title: '【鬼滅の刃 ヒノカミ血風譚2】全キャラクター奥義・技紹介まとめ',
+        channelTitle: 'Tomo Hayabusa',
+        thumbnail: 'https://placehold.co/1920x1080/7f1d1d/facc15?text=DANGER+Tomo+Hayabusa+GAME',
+        isJackpot: false,
+      },
+    ];
+
+    const SFX_LIST = [
+      { key: 'danger', label: '🚨 警告音（NotMMD当選時）', border: 'border-red-500/40' },
+      { key: 'dangerLoop', label: '🔊 危険画面ループ音', border: 'border-red-600/60' },
+      { key: 'jackpot', label: '🌈 大当たり音（きめっちゃんねる）', border: 'border-yellow-500/40' },
+      { key: 'normal', label: '✨ MMD動画当選音', border: 'border-cyan-500/40' },
+      { key: 'reach', label: '⚡ リーチ音（6秒リーチ中ループ）', border: 'border-purple-500/40' },
+      { key: 'slotStop', label: '🎰 スロット停止音', border: 'border-pink-500/40' },
+      { key: 'slotSpin', label: '🔄 スロット回転音', border: 'border-indigo-500/40' },
+      { key: 'returnTop', label: '↩ 設定画面復帰音', border: 'border-slate-500/40' },
+      { key: 'countdown', label: '⏱ カウントダウン音（1秒ごと）', border: 'border-amber-500/40' },
+      { key: 'countdownGo', label: '🚀 GO!（0秒）の音', border: 'border-emerald-500/40' },
+      { key: 'slotSlide', label: '💫 図柄すべり音', border: 'border-fuchsia-500/40' },
+    ];
+
+    const REACH_IMG_TYPES = [
+      { key: 'yokan', label: '予感...（10%）', display: '予感...', cls: 'bg-slate-900/90 text-cyan-200 border-cyan-400' },
+      { key: 'chance', label: 'チャンス！（30%）', display: 'チャンス！', cls: 'bg-blue-950/90 text-blue-200 border-blue-400' },
+      { key: 'kouki', label: '好機到来（50%）', display: '好機到来', cls: 'bg-red-950/90 text-orange-200 border-orange-400' },
+      { key: 'gekiatsu', label: '激アツ（75%）', display: '激アツ!!', cls: 'bg-red-900/95 text-yellow-200 border-yellow-400' },
+      { key: 'fever', label: 'FEVER（100%）', display: 'FEVER!!', cls: 'bg-gradient-to-r from-yellow-400 via-pink-500 to-cyan-400 text-black border-white' },
+      { key: 'danger', label: '危険（死リーチ専用）', display: '危険!!', cls: 'bg-red-950/95 text-red-400 border-red-500' },
+    ];
+
+    const state = {
+      lang: localStorage.getItem('kimetsu_mmd_lang') || 'ja',
+      drawMode: localStorage.getItem('kimetsu_mmd_draw_mode') || 'slot',
+      isMuted: false,
+      apiKey: localStorage.getItem('kimetsu_mmd_api_key') || '',
+      demoMode: localStorage.getItem('kimetsu_mmd_demo_mode') === 'true',
+      countdownSec: Number(localStorage.getItem('kimetsu_mmd_cd_sec')) || 5,
+      dangerProb: Number(localStorage.getItem('kimetsu_mmd_danger_prob')) || 10,
+      slotWinProb: Number(localStorage.getItem('kimetsu_mmd_slot_win_prob')) || 5,
+      restrictNotMmdChannels: localStorage.getItem('kimetsu_mmd_restrict_channels') !== 'false',
+      perfMode: localStorage.getItem('kimetsu_mmd_perf_mode') || 'full',
+      perfOpts: { particles: true, motion: true, glow: true },
+      cache: { mmd: [], notMmd: [] },
+      redirectTimer: null,
+      rouletteTimer: null,
+      slotIntervals: [],
+      isCancelled: false,
+      currentIsDanger: false,
+      audioCtx: null,
+      customSfx: {},
+      customSfxUrls: {},
+      customSfxNames: {},
+      reachImgEnabled: localStorage.getItem('kimetsu_mmd_reach_img_enabled') !== 'false',
+      reachImgUrls: {},
+      reachImgNames: {},
+      reachVoiceEnabled: localStorage.getItem('kimetsu_mmd_reach_voice_enabled') !== 'false',
+      reachVoiceUrls: {},
+      reachVoiceNames: {},
+      fontBody: localStorage.getItem('kimetsu_mmd_font_body') || 'Noto Sans JP',
+      fontImpact: localStorage.getItem('kimetsu_mmd_font_impact') || 'Dela Gothic One',
+      customFontNames: { body: '', impact: '' },
+      activeReachLoopTimer: null,
+      activeDangerLoopTimer: null,
+      activeSlotSpinLoopTimer: null,
+      particles: [],
+      fxRafId: null,
+    };
+
+    const el = {};
+
+    function cacheElements() {
+      el.fxCanvas = document.getElementById('fx-canvas');
+      el.langSelect = document.getElementById('lang-select');
+      el.muteBtn = document.getElementById('mute-btn');
+      el.muteIcon = document.getElementById('mute-icon');
+      el.muteText = document.getElementById('mute-text');
+      el.topScreen = document.getElementById('top-screen');
+      el.apiKeyInput = document.getElementById('api-key-input');
+      el.demoModeToggle = document.getElementById('demo-mode-toggle');
+      el.toggleKeyVis = document.getElementById('toggle-key-vis');
+      el.apiStatus = document.getElementById('api-status');
+      el.refreshCacheBtn = document.getElementById('refresh-cache-btn');
+      el.countdownSlider = document.getElementById('countdown-slider');
+      el.countdownVal = document.getElementById('countdown-val');
+      el.dangerProbSlider = document.getElementById('danger-prob-slider');
+      el.dangerProbVal = document.getElementById('danger-prob-val');
+      el.slotWinProbSlider = document.getElementById('slot-win-prob-slider');
+      el.slotWinProbVal = document.getElementById('slot-win-prob-val');
+      el.restrictChannelsToggle = document.getElementById('restrict-channels-toggle');
+      el.perfDetailToggle = document.getElementById('perf-detail-toggle');
+      el.perfDetailPanel = document.getElementById('perf-detail-panel');
+      el.optParticles = document.getElementById('opt-particles');
+      el.optMotion = document.getElementById('opt-motion');
+      el.optGlow = document.getElementById('opt-glow');
+      el.messageBox = document.getElementById('message-box');
+      el.spinBtn = document.getElementById('spin-btn');
+
+      el.stageScreen = document.getElementById('stage-screen');
+      el.stageBg = document.getElementById('stage-bg');
+      el.stageSpeedLines = document.getElementById('stage-speed-lines');
+      el.stageDangerFlash = document.getElementById('stage-danger-flash');
+      el.reachFxLayer = document.getElementById('reach-fx-layer');
+      el.reachBanner = document.getElementById('reach-banner');
+      el.reachBannerImg = document.getElementById('reach-banner-img');
+      el.reachBannerText = document.getElementById('reach-banner-text');
+      el.reachImgEnabledToggle = document.getElementById('reach-img-enabled-toggle');
+      el.reachVoiceEnabledToggle = document.getElementById('reach-voice-enabled-toggle');
+      el.dangerTapeTop = document.getElementById('danger-tape-top');
+      el.dangerTapeBottom = document.getElementById('danger-tape-bottom');
+      el.backBtn = document.getElementById('back-btn');
+      el.rouletteContainer = document.getElementById('roulette-container');
+      el.rouletteBox = document.getElementById('roulette-box');
+      el.rouletteText = document.getElementById('roulette-text');
+      el.rouletteSub = document.getElementById('roulette-sub');
+      el.slotContainer = document.getElementById('slot-container');
+      el.slotReels = [0, 1, 2].map((i) => document.getElementById(`slot-reel-${i}`));
+      el.slotSyms = [0, 1, 2].map((i) => document.getElementById(`slot-sym-${i}`));
+      el.resultContainer = document.getElementById('result-container');
+      el.resultBadge = document.getElementById('result-badge');
+      el.videoTitle = document.getElementById('video-title');
+      el.videoChannel = document.getElementById('video-channel');
+      el.jackpotAura = document.getElementById('jackpot-aura');
+      el.videoThumb = document.getElementById('video-thumb');
+      el.countdownHuge = document.getElementById('countdown-huge');
+      el.cancelRedirectBtn = document.getElementById('cancel-redirect-btn');
+      el.goNowBtn = document.getElementById('go-now-btn');
+      el.retryBtn = document.getElementById('retry-btn');
+
+      el.dangerConfirmModal = document.getElementById('danger-confirm-modal');
+      el.dangerModalVideoTitle = document.getElementById('danger-modal-video-title');
+      el.dangerModalStopBtn = document.getElementById('danger-modal-stop-btn');
+      el.dangerModalProceedBtn = document.getElementById('danger-modal-proceed-btn');
+    }
+
+    function showMessage(text, type = 'info') {
+      if (!el.messageBox) return;
+      el.messageBox.textContent = text;
+      el.messageBox.className = 'mb-4 p-3 rounded-xl text-sm font-bold text-center border-2 ' +
+        (type === 'error' ? 'bg-red-950/90 border-red-500 text-red-200'
+          : type === 'success' ? 'bg-green-950/90 border-green-500 text-green-200'
+          : 'bg-cyan-950/90 border-cyan-500 text-cyan-200');
+    }
+
+    // ===== IndexedDB =====
+    const SFX_DB_NAME = 'kimetsu_mmd_sfx_db';
+    const SFX_STORE_NAME = 'sfx_files';
+    function openSfxDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(SFX_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(SFX_STORE_NAME)) db.createObjectStore(SFX_STORE_NAME, { keyPath: 'key' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveBlobToDB(key, blob, name) {
+      try {
+        const db = await openSfxDB();
+        db.transaction(SFX_STORE_NAME, 'readwrite').objectStore(SFX_STORE_NAME).put({ key, blob, name });
+      } catch (e) {}
+    }
+    async function deleteBlobFromDB(key) {
+      try {
+        const db = await openSfxDB();
+        db.transaction(SFX_STORE_NAME, 'readwrite').objectStore(SFX_STORE_NAME).delete(key);
+      } catch (e) {}
+    }
+    async function loadAllFromDB() {
+      try {
+        const db = await openSfxDB();
+        const req = db.transaction(SFX_STORE_NAME, 'readonly').objectStore(SFX_STORE_NAME).getAll();
+        req.onsuccess = () => {
+          (req.result || []).forEach((item) => {
+            if (!item || !item.key || !item.blob) return;
+            if (item.key.startsWith('reach_img_')) {
+              const k = item.key.replace('reach_img_', '');
+              state.reachImgUrls[k] = URL.createObjectURL(item.blob);
+              state.reachImgNames[k] = item.name || 'image';
+              const s = document.getElementById(`reach-img-status-${k}`);
+              if (s) s.textContent = state.reachImgNames[k];
+            } else if (item.key.startsWith('reach_voice_')) {
+              const k = item.key.replace('reach_voice_', '');
+              state.reachVoiceUrls[k] = URL.createObjectURL(item.blob);
+              state.reachVoiceNames[k] = item.name || 'voice';
+              const s = document.getElementById(`reach-voice-status-${k}`);
+              if (s) s.textContent = state.reachVoiceNames[k];
+            } else if (item.key.startsWith('custom_font_')) {
+              const slot = item.key.replace('custom_font_', '');
+              loadCustomFont(slot, item.blob, item.name || 'Custom');
+            } else {
+              const k = item.key;
+              state.customSfxUrls[k] = URL.createObjectURL(item.blob);
+              state.customSfx[k] = new Audio(state.customSfxUrls[k]);
+              state.customSfxNames[k] = item.name || 'custom';
+              const s = document.getElementById(`sfx-status-${k}`);
+              if (s) s.textContent = state.customSfxNames[k];
+            }
+          });
+        };
+      } catch (e) {}
+    }
+
+    async function loadCustomFont(slot, blob, name) {
+      try {
+        const fam = slot === 'body' ? 'CustomFontBody' : 'CustomFontImpact';
+        const face = new FontFace(fam, await blob.arrayBuffer());
+        await face.load();
+        document.fonts.add(face);
+        state.customFontNames[slot] = name;
+        applyFonts();
+      } catch (e) {}
+    }
+    function applyFonts() {
+      document.documentElement.style.setProperty('--font-body', state.fontBody === 'custom' && state.customFontNames.body ? `'CustomFontBody', 'Noto Sans JP', sans-serif` : `'${state.fontBody}', 'Noto Sans JP', sans-serif`);
+      document.documentElement.style.setProperty('--font-impact', state.fontImpact === 'custom' && state.customFontNames.impact ? `'CustomFontImpact', 'Dela Gothic One', sans-serif` : `'${state.fontImpact}', 'Dela Gothic One', sans-serif`);
+    }
+
+    // ===== Audio =====
+    function ensureAudio() {
+      if (!state.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) state.audioCtx = new AC();
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
+    }
+    function playTone(freq, dur, type = 'sine', vol = 0.08, endFreq = null) {
+      if (state.isMuted) return;
+      ensureAudio();
+      if (!state.audioCtx) return;
+      const osc = state.audioCtx.createOscillator();
+      const g = state.audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(endFreq, 20), state.audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(vol, state.audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + dur);
+      osc.connect(g); g.connect(state.audioCtx.destination);
+      osc.start(); osc.stop(state.audioCtx.currentTime + dur);
+    }
+    function playCustomSfx(key, fallback) {
+      if (state.isMuted) return;
+      const a = state.customSfx[key];
+      if (a) { a.currentTime = 0; a.play().catch(fallback); return; }
+      fallback();
+    }
+    const sfxTick = (hi) => playTone(hi ? 880 : 620, 0.05, 'triangle', 0.06);
+    const sfxSlotStop = () => playCustomSfx('slotStop', () => playTone(220, 0.08, 'square', 0.1));
+    const sfxSlotSlide = () => playCustomSfx('slotSlide', () => playTone(420, 0.25, 'sawtooth', 0.1, 1180));
+    const sfxReturnTop = () => playCustomSfx('returnTop', () => playTone(330, 0.16, 'sine', 0.09, 220));
+    const sfxCountdown = (n) => playCustomSfx('countdown', () => playTone(n <= 1 ? 1046 : 523, 0.12, 'square', 0.08));
+    const sfxCountdownGo = () => playCustomSfx('countdownGo', () => playTone(1046, 0.25, 'triangle', 0.14, 1567));
+    const sfxNormalWin = () => playCustomSfx('normal', () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.2, 'triangle', 0.1), i * 80)));
+    const sfxJackpot = () => playCustomSfx('jackpot', () => [523, 659, 784, 1046, 1318, 1567, 2093].forEach((f, i) => setTimeout(() => playTone(f, 0.35, 'sawtooth', 0.09), i * 70)));
+    const sfxDangerSiren = () => playCustomSfx('danger', () => { playTone(900, 0.3, 'sawtooth', 0.12, 420); setTimeout(() => playTone(920, 0.3, 'sawtooth', 0.12, 400), 320); });
+
+    function startSlotSpinSound() {
+      stopSlotSpinSound();
+      if (state.isMuted) return;
+      const a = state.customSfx.slotSpin;
+      if (a) { a.loop = true; a.currentTime = 0; a.play().catch(() => {}); return; }
+      let t = false;
+      state.activeSlotSpinLoopTimer = setInterval(() => { t = !t; playTone(t ? 520 : 420, 0.045, 'triangle', 0.05); }, 95);
+    }
+    function stopSlotSpinSound() {
+      if (state.activeSlotSpinLoopTimer) { clearInterval(state.activeSlotSpinLoopTimer); state.activeSlotSpinLoopTimer = null; }
+      if (state.customSfx.slotSpin) { state.customSfx.slotSpin.loop = false; state.customSfx.slotSpin.pause(); state.customSfx.slotSpin.currentTime = 0; }
+    }
+    function startReachSound(type) {
+      stopReachSound();
+      if (state.isMuted) return;
+      const a = state.customSfx.reach;
+      if (a) { a.loop = true; a.currentTime = 0; a.play().catch(() => {}); return; }
+      state.activeReachLoopTimer = setInterval(() => {
+        if (type === 'danger') playTone(95, 0.2, 'sawtooth', 0.11, 55);
+        else if (type === 'rainbow') [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), i * 80));
+        else playTone(type === 'flame' ? 180 : 880, 0.12, 'sawtooth', 0.08);
+      }, 650);
+    }
+    function stopReachSound() {
+      if (state.activeReachLoopTimer) { clearInterval(state.activeReachLoopTimer); state.activeReachLoopTimer = null; }
+      if (state.customSfx.reach) { state.customSfx.reach.loop = false; state.customSfx.reach.pause(); state.customSfx.reach.currentTime = 0; }
+    }
+    function startDangerLoop() {
+      stopDangerLoop();
+      if (state.isMuted) return;
+      const a = state.customSfx.dangerLoop;
+      if (a) { a.loop = true; a.currentTime = 0; a.play().catch(() => {}); return; }
+      state.activeDangerLoopTimer = setInterval(() => playTone(880, 0.22, 'sawtooth', 0.09, 440), 650);
+    }
+    function stopDangerLoop() {
+      if (state.activeDangerLoopTimer) { clearInterval(state.activeDangerLoopTimer); state.activeDangerLoopTimer = null; }
+      if (state.customSfx.dangerLoop) { state.customSfx.dangerLoop.loop = false; state.customSfx.dangerLoop.pause(); state.customSfx.dangerLoop.currentTime = 0; }
+    }
+
+    // ===== YouTube API フィルタ（1080pサムネ & ゲーム専用 & 無限城編除外） =====
+    function isKimetsuRelated(title = '', desc = '', ch = '') {
+      return /鬼滅|kimetsu|demon\s*slayer/i.test(`${title} ${desc} ${ch}`);
+    }
+    function isKimetsuGameOnly(title = '', desc = '') {
+      const text = `${title} ${desc}`;
+      // 無限城編・特報・映画・声優・アニメ本編などを完全除外
+      if (/無限城|特報|劇場版|映画|声優|アフレコ|インタビュー|ラジオ|キャスト|ノンクレジット|op|ed|mmd/i.test(text)) return false;
+      // 鬼滅の刃のゲーム関連のみ許可（Tomo Hayabusa の他ゲームも除外）
+      return /ヒノカミ血風譚|最強隊士|鬼滅.{0,12}(ゲーム|game|プレイ|実況|攻略|pv|トレーラー)/i.test(text);
+    }
+    function isAllowedNotMmdChannel(ch = '') {
+      return /アニプレックス|aniplex|tomo\s*hayabusa/i.test(ch);
+    }
+    function parseISODur(iso = '') {
+      const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      return m ? (Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0)) : 0;
+    }
+    function getBestThumb(v) {
+      const t = v.snippet?.thumbnails || {};
+      // 1080p (maxres) を最優先
+      return t.maxres?.url || `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` || t.standard?.url || t.high?.url || 'https://placehold.co/1920x1080/111827/ffffff?text=YouTube+Video';
+    }
+    async function fetchYouTubeVideos(query) {
+      const sRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=25&q=${encodeURIComponent(query)}&key=${encodeURIComponent(state.apiKey)}`);
+      const sData = await sRes.json();
+      if (!sRes.ok || sData.error) throw new Error(sData.error?.message || `HTTP ${sRes.status}`);
+      const ids = (sData.items || []).map((i) => i.id?.videoId).filter(Boolean);
+      if (!ids.length) return [];
+      const dRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails,snippet&id=${encodeURIComponent(ids.join(','))}&key=${encodeURIComponent(state.apiKey)}`);
+      const dData = await dRes.json();
+      if (!dRes.ok || dData.error) throw new Error(dData.error?.message || `HTTP ${dRes.status}`);
+      return (dData.items || [])
+        .filter((v) => parseISODur(v.contentDetails?.duration || '') > 60 && !/#shorts/i.test(`${v.snippet?.title} ${v.snippet?.description}`))
+        .map((v) => ({
+          id: v.id,
+          title: v.snippet?.title || '',
+          description: v.snippet?.description || '',
+          channelTitle: v.snippet?.channelTitle || '',
+          thumbnail: getBestThumb(v),
+          isJackpot: /きめっちゃんねる/.test(v.snippet?.channelTitle || ''),
+        }));
+    }
+    async function fetchAllCandidates() {
+      const mmdAll = [];
+      const notMmdAll = [];
+      for (const q of ['鬼滅の刃 MMD', '鬼滅の刃 MMD きめっちゃんねる']) {
+        try { mmdAll.push(...(await fetchYouTubeVideos(q))); } catch (e) {}
+      }
+      const notQueries = ['鬼滅の刃 ヒノカミ血風譚2 PV アニプレックス', '鬼滅の刃 目指せ最強隊士 トレーラー アニプレックス'];
+      if (state.restrictNotMmdChannels) notQueries.push('Tomo Hayabusa 鬼滅の刃 ヒノカミ血風譚 最強隊士');
+      for (const q of notQueries) {
+        try { notMmdAll.push(...(await fetchYouTubeVideos(q))); } catch (e) {}
+      }
+      const dedupe = (arr) => { const s = new Set(); return arr.filter((v) => v && v.id && !s.has(v.id) && s.add(v.id)); };
+      state.cache.mmd = dedupe(mmdAll).filter((v) => /mmd/i.test(`${v.title} ${v.description}`) && isKimetsuRelated(v.title, v.description, v.channelTitle));
+      state.cache.notMmd = dedupe(notMmdAll).filter((v) => {
+        if (!isKimetsuRelated(v.title, v.description, v.channelTitle)) return false;
+        if (!isKimetsuGameOnly(v.title, v.description)) return false;
+        if (state.restrictNotMmdChannels && !isAllowedNotMmdChannel(v.channelTitle)) return false;
+        return true;
+      });
+    }
+
+    // ===== リーチ演出（6秒ロング） =====
+    function clearReachFx() {
+      if (el.stageScreen) el.stageScreen.classList.remove('reach-type-lightning', 'reach-type-flame', 'reach-type-rainbow', 'reach-type-danger', 'shake-heavy', 'shake-light');
+      if (el.reachFxLayer) el.reachFxLayer.classList.add('hidden');
+      if (el.reachBanner) { el.reachBanner.classList.add('hidden'); el.reachBanner.classList.remove('reach-banner-anim'); }
+      if (el.reachBannerImg) el.reachBannerImg.classList.add('hidden');
+    }
+    function triggerReachFx(picked) {
+      clearReachFx();
+      const type = picked.key === 'danger' ? 'danger' : picked.key === 'fever' ? 'rainbow' : (picked.key === 'kouki' || picked.key === 'gekiatsu') ? 'flame' : 'lightning';
+      el.stageScreen.classList.add(`reach-type-${type}`);
+      el.reachFxLayer.classList.remove('hidden');
+      el.reachBannerText.textContent = picked.display || picked.label;
+      el.reachBannerText.className = `font-impact text-6xl sm:text-9xl tracking-wider px-10 py-4 rounded-3xl border-4 shadow-2xl ${picked.cls}`;
+      if (state.reachImgEnabled && state.reachImgUrls[picked.key]) {
+        el.reachBannerImg.src = state.reachImgUrls[picked.key];
+        el.reachBannerImg.classList.remove('hidden');
+      } else {
+        el.reachBannerImg.classList.add('hidden');
+      }
+      el.reachBanner.classList.remove('hidden');
+      void el.reachBanner.offsetWidth;
+      el.reachBanner.classList.add('reach-banner-anim');
+      if (state.perfOpts.motion) el.stageScreen.classList.add(type === 'rainbow' || type === 'danger' ? 'shake-heavy' : 'shake-light');
+      startReachSound(type);
+      if (state.reachVoiceEnabled && state.reachVoiceUrls[picked.key] && !state.isMuted) {
+        new Audio(state.reachVoiceUrls[picked.key]).play().catch(() => {});
+      }
+      return type;
+    }
+
+    function getSlotSymbolClass(sym) {
+      if (sym === '7') return 'slot-sym-rainbow';
+      if (sym === '死') return 'slot-sym-death';
+      if (['1', '3', '5', '9'].includes(sym)) return 'slot-sym-red';
+      return 'slot-sym-blue';
+    }
+    function renderSlotSymbol(i, sym) {
+      el.slotSyms[i].textContent = sym;
+      el.slotSyms[i].className = `font-impact text-6xl sm:text-9xl ${getSlotSymbolClass(sym)}`;
+    }
+    function clearSlotTimers() {
+      state.slotIntervals.forEach((id) => { clearInterval(id); clearTimeout(id); });
+      state.slotIntervals = [];
+    }
+
+    // ===== スロット実行（右と左が同じ図柄／当選時は絶対にリーチ演出6秒あり） =====
+    async function runSlotSequence() {
+      const ALL_SYMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '死'];
+      const NON_SEVEN = ['1', '2', '3', '4', '5', '6', '8', '9'];
+      const roll = Math.random() * 100;
+      let outcome = 'miss';
+      let targetSyms = ['1', '2', '3'];
+
+      if (state.slotWinProb >= 100) {
+        if (roll < state.dangerProb) { outcome = 'danger'; targetSyms = ['死', '死', '死']; }
+        else if (Math.random() < 0.25) { outcome = 'jackpot'; targetSyms = ['7', '7', '7']; }
+        else { outcome = 'normal'; const n = NON_SEVEN[Math.floor(Math.random() * NON_SEVEN.length)]; targetSyms = [n, n, n]; }
+      } else if (roll < state.dangerProb) {
+        outcome = 'danger'; targetSyms = ['死', '死', '死'];
+      } else if (roll < state.dangerProb + state.slotWinProb) {
+        if (Math.random() < 0.25) { outcome = 'jackpot'; targetSyms = ['7', '7', '7']; }
+        else { outcome = 'normal'; const n = NON_SEVEN[Math.floor(Math.random() * NON_SEVEN.length)]; targetSyms = [n, n, n]; }
+      } else {
+        outcome = 'miss';
+        if (Math.random() < 0.45) {
+          const r = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          let m = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          while (m === r) m = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          targetSyms = [r, r, m];
+        } else {
+          const s0 = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          let s1 = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          while (s1 === s0) s1 = ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)];
+          targetSyms = [s0, s1, ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)]];
+        }
+      }
+
+      const fetchPromise = (async () => {
+        if (outcome === 'miss') return null;
+        if (state.demoMode || !state.apiKey) {
+          const pool = outcome === 'danger' ? DEMO_NOT_MMD_VIDEOS : outcome === 'jackpot' ? DEMO_MMD_VIDEOS.filter((v) => v.isJackpot) : DEMO_MMD_VIDEOS.filter((v) => !v.isJackpot);
+          return (pool.length ? pool : DEMO_MMD_VIDEOS)[Math.floor(Math.random() * Math.max(1, pool.length))];
+        }
+        if (!state.cache.mmd.length || !state.cache.notMmd.length) await fetchAllCandidates();
+        let pool = outcome === 'danger' ? state.cache.notMmd : outcome === 'jackpot' ? state.cache.mmd.filter((v) => v.isJackpot) : state.cache.mmd.filter((v) => !v.isJackpot);
+        if (!pool.length) pool = outcome === 'danger' ? DEMO_NOT_MMD_VIDEOS : outcome === 'jackpot' ? DEMO_MMD_VIDEOS.filter((v) => v.isJackpot) : DEMO_MMD_VIDEOS.filter((v) => !v.isJackpot);
+        return pool[Math.floor(Math.random() * pool.length)];
+      })();
+
+      startSlotSpinSound();
+      for (let i = 0; i < 3; i++) {
+        state.slotIntervals.push(setInterval(() => renderSlotSymbol(i, ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)]), 60));
+      }
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      await sleep(750);
+      clearInterval(state.slotIntervals[0]);
+      renderSlotSymbol(0, targetSyms[0]);
+      el.slotReels[0].classList.add('slot-locked', 'slot-pop');
+      setTimeout(() => el.slotReels[0].classList.remove('slot-pop'), 280);
+      sfxSlotStop();
+
+      await sleep(600);
+      clearInterval(state.slotIntervals[1]);
+      renderSlotSymbol(1, targetSyms[1]);
+      el.slotReels[1].classList.add('slot-locked', 'slot-pop');
+      setTimeout(() => el.slotReels[1].classList.remove('slot-pop'), 280);
+      sfxSlotStop();
+
+      // 左と真ん中が同じ図柄、または当選時は絶対にリーチ演出（6秒）を発動！
+      const isReach = targetSyms[0] === targetSyms[1] || outcome !== 'miss';
+      if (isReach) {
+        if (targetSyms[0] !== targetSyms[1]) {
+          targetSyms[1] = targetSyms[0];
+          renderSlotSymbol(1, targetSyms[1]);
+        }
+        stopSlotSpinSound();
+        let picked;
+        if (targetSyms[0] === '死') picked = REACH_IMG_TYPES.find((x) => x.key === 'danger');
+        else if (state.slotWinProb >= 100) picked = REACH_IMG_TYPES.find((x) => x.key === 'fever');
+        else if (outcome === 'miss') {
+          // ハズレ時はFEVER（100%当たり）を絶対に選ばない
+          const pool = REACH_IMG_TYPES.filter((x) => x.key !== 'danger' && x.key !== 'fever');
+          picked = pool[Math.floor(Math.random() * pool.length)];
+        } else {
+          const pool = REACH_IMG_TYPES.filter((x) => x.key !== 'danger');
+          picked = pool[Math.floor(Math.random() * pool.length)];
+        }
+        triggerReachFx(picked);
+
+        clearInterval(state.slotIntervals[2]);
+        const reachTotalMs = 6000; // リーチ演出 6秒
+        const startTime = Date.now();
+        let lastTick = 0;
+        await new Promise((resolve) => {
+          const spinSlow = () => {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / reachTotalMs, 1);
+            if (progress >= 1) return resolve();
+            renderSlotSymbol(2, ALL_SYMS[Math.floor(Math.random() * ALL_SYMS.length)]);
+            if (elapsed - lastTick > 130 + progress * 280) { sfxTick(progress > 0.78); lastTick = elapsed; }
+            state.slotIntervals.push(setTimeout(spinSlow, 65 + Math.pow(progress, 2.2) * 380));
+          };
+          spinSlow();
+        });
+        renderSlotSymbol(2, targetSyms[2]);
+        el.slotReels[2].classList.add('slot-locked', 'slot-pop');
+        setTimeout(() => el.slotReels[2].classList.remove('slot-pop'), 280);
+        sfxSlotStop();
+        clearReachFx();
+      } else {
+        await sleep(650);
+        clearInterval(state.slotIntervals[2]);
+        stopSlotSpinSound();
+        renderSlotSymbol(2, targetSyms[2]);
+        el.slotReels[2].classList.add('slot-locked');
+        sfxSlotStop();
+      }
+
+      await sleep(750);
+      if (outcome === 'miss') {
+        returnToTop();
+        sfxReturnTop();
+        return;
+      }
+
+      const selectedVideo = await fetchPromise;
+      showResult(selectedVideo, outcome === 'danger');
+    }
+
+    function resetStageVisuals() {
+      clearTimeout(state.rouletteTimer);
+      clearInterval(state.redirectTimer);
+      clearSlotTimers();
+      clearReachFx();
+      stopReachSound();
+      stopDangerLoop();
+      stopSlotSpinSound();
+      state.isCancelled = false;
+      state.currentIsDanger = false;
+      el.dangerConfirmModal.classList.add('hidden');
+      el.stageScreen.classList.remove('shake-light', 'shake-heavy');
+      el.stageDangerFlash.classList.add('hidden');
+      el.dangerTapeTop.classList.add('hidden');
+      el.dangerTapeBottom.classList.add('hidden');
+      el.jackpotAura.classList.add('hidden');
+      el.rouletteContainer.classList.remove('hidden');
+      el.resultContainer.classList.add('hidden');
+      el.slotReels.forEach((r) => r.classList.remove('slot-locked'));
+      if (state.drawMode === 'slot') { el.rouletteBox.classList.add('hidden'); el.slotContainer.classList.remove('hidden'); }
+      else { el.rouletteBox.classList.remove('hidden'); el.slotContainer.classList.add('hidden'); }
+      el.cancelRedirectBtn.textContent = '🛑 緊急停止';
+      el.cancelRedirectBtn.disabled = false;
+      el.cancelRedirectBtn.classList.remove('opacity-50');
+    }
+
+    function returnToTop() {
+      clearTimeout(state.rouletteTimer);
+      clearInterval(state.redirectTimer);
+      clearSlotTimers();
+      clearReachFx();
+      stopReachSound();
+      stopDangerLoop();
+      stopSlotSpinSound();
+      el.dangerConfirmModal.classList.add('hidden');
+      el.stageScreen.classList.add('hidden');
+      el.topScreen.classList.remove('hidden');
+    }
+
+    async function startGachaSequence() {
+      ensureAudio();
+      el.topScreen.classList.add('hidden');
+      el.stageScreen.classList.remove('hidden');
+      resetStageVisuals();
+
+      if (state.drawMode === 'slot') return runSlotSequence();
+
+      const isDanger = Math.random() * 100 < state.dangerProb;
+      const fetchPromise = (async () => {
+        if (state.demoMode || !state.apiKey) {
+          const pool = isDanger ? DEMO_NOT_MMD_VIDEOS : DEMO_MMD_VIDEOS;
+          return pool[Math.floor(Math.random() * pool.length)];
+        }
+        if (!state.cache.mmd.length || !state.cache.notMmd.length) await fetchAllCandidates();
+        const pool = isDanger ? (state.cache.notMmd.length ? state.cache.notMmd : DEMO_NOT_MMD_VIDEOS) : (state.cache.mmd.length ? state.cache.mmd : DEMO_MMD_VIDEOS);
+        return pool[Math.floor(Math.random() * pool.length)];
+      })();
+
+      let toggle = false, steps = 0;
+      const runStep = async () => {
+        steps++; toggle = !toggle;
+        el.rouletteText.textContent = toggle ? 'MMD' : 'NotMMD';
+        el.rouletteText.className = toggle ? 'font-impact text-5xl sm:text-7xl text-cyan-300' : 'font-impact text-5xl sm:text-7xl text-red-500';
+        sfxTick(toggle);
+        if (steps < 22) state.rouletteTimer = setTimeout(runStep, 55 + Math.pow(steps, 1.55) * 4);
+        else {
+          const vid = await fetchPromise;
+          showResult(vid, isDanger);
+        }
+      };
+      runStep();
+    }
+
+    function showResult(video, isDanger) {
+      stopReachSound();
+      // 当選時すぐにサムネ・タイトル・チャンネル名を即座に変更！
+      const videoUrl = `https://www.youtube.com/watch?v=${video.id}`;
+      state.currentIsDanger = isDanger;
+      el.videoTitle.textContent = video.title;
+      el.videoChannel.textContent = `📺 ${video.channelTitle}`;
+      el.videoThumb.src = video.thumbnail;
+      el.goNowBtn.href = videoUrl;
+      el.dangerModalVideoTitle.textContent = video.title;
+      el.dangerModalProceedBtn.href = videoUrl;
+
+      el.rouletteContainer.classList.add('hidden');
+      el.resultContainer.classList.remove('hidden');
+      el.cancelRedirectBtn.classList.toggle('hidden', !isDanger);
+
+      if (isDanger) {
+        el.stageBg.className = 'fixed inset-0 bg-gradient-to-br from-red-950 via-black to-red-900';
+        el.stageSpeedLines.className = 'fixed top-1/2 left-1/2 w-[180vmax] h-[180vmax] speed-lines-danger opacity-85 pointer-events-none';
+        el.stageDangerFlash.classList.remove('hidden');
+        el.dangerTapeTop.classList.remove('hidden');
+        el.dangerTapeBottom.classList.remove('hidden');
+        if (state.perfOpts.motion) el.stageScreen.classList.add('shake-heavy');
+        el.resultBadge.textContent = '🚨 危険！非MMD検出！ 🚨';
+        el.resultBadge.className = 'font-impact dopagaki-pulse text-2xl sm:text-4xl px-6 py-2 rounded-full border-4 border-yellow-300 bg-red-600 text-yellow-200 mb-4';
+        el.countdownHuge.className = 'countdown-huge font-impact text-red-400';
+        sfxDangerSiren();
+        startDangerLoop();
+        spawnParticles(90, ['#ff0000', '#ffaa00', '#ffff00']);
+      } else if (video.isJackpot) {
+        el.stageBg.className = 'fixed inset-0 bg-gradient-to-br from-yellow-600 via-pink-700 to-purple-900';
+        el.stageSpeedLines.className = 'fixed top-1/2 left-1/2 w-[180vmax] h-[180vmax] speed-lines-gold opacity-95 pointer-events-none';
+        el.jackpotAura.classList.remove('hidden');
+        if (state.perfOpts.motion) el.stageScreen.classList.add('shake-heavy');
+        if (state.perfOpts.glow) { el.stageScreen.classList.remove('super-flash'); void el.stageScreen.offsetWidth; el.stageScreen.classList.add('super-flash'); }
+        el.resultBadge.textContent = '🌈 激熱！！大当たり確定！！ 🌈';
+        el.resultBadge.className = 'font-impact dopagaki-pulse text-2xl sm:text-4xl px-6 py-2 rounded-full border-4 border-white bg-gradient-to-r from-yellow-400 via-pink-500 to-cyan-400 text-black mb-4';
+        el.countdownHuge.className = 'countdown-huge font-impact text-yellow-300';
+        sfxJackpot();
+        spawnParticles(180, ['#ffd700', '#ff007f', '#00f2ff', '#00ff88', '#ffffff']);
+      } else {
+        el.stageBg.className = 'fixed inset-0 bg-gradient-to-br from-cyan-900 via-indigo-950 to-purple-900';
+        el.stageSpeedLines.className = 'fixed top-1/2 left-1/2 w-[180vmax] h-[180vmax] speed-lines opacity-85 pointer-events-none';
+        if (state.perfOpts.motion) el.stageScreen.classList.add('shake-light');
+        el.resultBadge.textContent = '✨ MMD動画 当選！ ✨';
+        el.resultBadge.className = 'font-impact dopagaki-pulse text-2xl sm:text-4xl px-6 py-2 rounded-full border-4 border-cyan-300 bg-cyan-600/90 text-white mb-4';
+        el.countdownHuge.className = 'countdown-huge font-impact text-cyan-300';
+        sfxNormalWin();
+        spawnParticles(110, ['#00f2ff', '#ffd700', '#ffffff', '#ff66cc']);
+      }
+
+      let remain = state.countdownSec;
+      el.countdownHuge.textContent = remain;
+      sfxCountdown(remain);
+      state.redirectTimer = setInterval(() => {
+        if (state.isCancelled) return;
+        remain--;
+        if (remain > 0) { el.countdownHuge.textContent = remain; sfxCountdown(remain); }
+        else {
+          clearInterval(state.redirectTimer);
+          el.countdownHuge.textContent = 'GO!';
+          sfxCountdownGo();
+          setTimeout(() => { window.location.href = videoUrl; }, 250);
+        }
+      }, 1000);
+    }
+
+    function cancelRedirect() {
+      state.isCancelled = true;
+      clearInterval(state.redirectTimer);
+      stopDangerLoop();
+      stopReachSound();
+      el.stageScreen.classList.remove('shake-heavy', 'shake-light');
+      el.stageDangerFlash.classList.add('hidden');
+      // 緊急停止を押したらカウントダウン表示を「停止済み」に変更
+      el.countdownHuge.textContent = '停止済み';
+      el.cancelRedirectBtn.textContent = '✅ 停止済み';
+      el.cancelRedirectBtn.disabled = true;
+      el.cancelRedirectBtn.classList.add('opacity-50');
+    }
+
+    // ===== 紙吹雪（途中で止めず最後まで落ち切る） =====
+    function resizeCanvas() {
+      el.fxCanvas.width = window.innerWidth;
+      el.fxCanvas.height = window.innerHeight;
+    }
+    function spawnParticles(count, colors) {
+      if (!state.perfOpts.particles) return;
+      const w = el.fxCanvas.width, h = el.fxCanvas.height;
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          x: Math.random() * w,
+          y: -20 - Math.random() * h * 0.4,
+          vx: (Math.random() - 0.5) * 8,
+          vy: 4 + Math.random() * 6,
+          size: Math.random() * 10 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+        });
+      }
+      if (state.fxRafId === null) state.fxRafId = requestAnimationFrame(fxLoop);
+    }
+    function fxLoop() {
+      const ctx = el.fxCanvas.getContext('2d');
+      ctx.clearRect(0, 0, el.fxCanvas.width, el.fxCanvas.height);
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+        if (p.y > el.fxCanvas.height + 40) { state.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (state.particles.length > 0) state.fxRafId = requestAnimationFrame(fxLoop);
+      else state.fxRafId = null;
+    }
+
+    function initMediaUI() {
+      const sfxBox = document.getElementById('custom-sfx-list');
+      sfxBox.innerHTML = '';
+      SFX_LIST.forEach((s) => {
+        const d = document.createElement('div');
+        d.className = `bg-black/60 border ${s.border} rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2`;
+        d.innerHTML = `<div class="min-w-0 flex-1"><div class="font-bold text-white">${s.label}</div><div id="sfx-status-${s.key}" class="text-[11px] text-gray-400 truncate">デフォルト</div></div>
+          <div class="flex gap-1.5"><label class="bg-cyan-900 border border-cyan-400 px-2.5 py-1 rounded-lg font-bold cursor-pointer">選択<input type="file" accept="audio/*" data-k="${s.key}" class="hidden sfx-inp"/></label>
+          <button type="button" data-t="${s.key}" class="bg-emerald-800 border border-emerald-400 px-2.5 py-1 rounded-lg font-bold cursor-pointer">▶</button>
+          <button type="button" data-r="${s.key}" class="bg-gray-800 border border-gray-500 px-2.5 py-1 rounded-lg font-bold cursor-pointer">戻す</button></div>`;
+        sfxBox.appendChild(d);
+      });
+      sfxBox.querySelectorAll('.sfx-inp').forEach((inp) => inp.addEventListener('change', (e) => {
+        const k = inp.dataset.k, f = e.target.files[0]; if (!f) return;
+        state.customSfxUrls[k] = URL.createObjectURL(f);
+        state.customSfx[k] = new Audio(state.customSfxUrls[k]);
+        state.customSfxNames[k] = f.name;
+        document.getElementById(`sfx-status-${k}`).textContent = f.name;
+        saveBlobToDB(k, f, f.name);
+      }));
+      sfxBox.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.t; if (state.customSfx[k]) { state.customSfx[k].currentTime = 0; state.customSfx[k].play().catch(() => {}); }
+      }));
+      sfxBox.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.r; delete state.customSfx[k]; delete state.customSfxNames[k];
+        document.getElementById(`sfx-status-${k}`).textContent = 'デフォルト';
+        deleteBlobFromDB(k);
+      }));
+
+      const rImgBox = document.getElementById('reach-img-list');
+      const rVoiceBox = document.getElementById('reach-voice-list');
+      rImgBox.innerHTML = ''; rVoiceBox.innerHTML = '';
+      REACH_IMG_TYPES.forEach((it) => {
+        const ri = document.createElement('div');
+        ri.className = 'bg-black/60 border border-purple-500/40 rounded-xl p-2 flex justify-between items-center gap-2';
+        ri.innerHTML = `<div class="min-w-0 flex-1"><div class="font-bold text-purple-200">${it.label}</div><div id="reach-img-status-${it.key}" class="text-[11px] text-gray-400 truncate">未設定</div></div>
+          <label class="bg-purple-900 border border-purple-400 px-2.5 py-1 rounded-lg font-bold cursor-pointer">選択<input type="file" accept="image/*" data-k="${it.key}" class="hidden r-img-inp"/></label>`;
+        rImgBox.appendChild(ri);
+
+        const rv = document.createElement('div');
+        rv.className = 'bg-black/60 border border-emerald-500/40 rounded-xl p-2 flex justify-between items-center gap-2';
+        rv.innerHTML = `<div class="min-w-0 flex-1"><div class="font-bold text-emerald-200">${it.label}</div><div id="reach-voice-status-${it.key}" class="text-[11px] text-gray-400 truncate">未設定</div></div>
+          <label class="bg-emerald-900 border border-emerald-400 px-2.5 py-1 rounded-lg font-bold cursor-pointer">選択<input type="file" accept="audio/*" data-k="${it.key}" class="hidden r-v-inp"/></label>`;
+        rVoiceBox.appendChild(rv);
+      });
+      rImgBox.querySelectorAll('.r-img-inp').forEach((inp) => inp.addEventListener('change', (e) => {
+        const k = inp.dataset.k, f = e.target.files[0]; if (!f) return;
+        state.reachImgUrls[k] = URL.createObjectURL(f); state.reachImgNames[k] = f.name;
+        document.getElementById(`reach-img-status-${k}`).textContent = f.name;
+        saveBlobToDB(`reach_img_${k}`, f, f.name);
+      }));
+      rVoiceBox.querySelectorAll('.r-v-inp').forEach((inp) => inp.addEventListener('change', (e) => {
+        const k = inp.dataset.k, f = e.target.files[0]; if (!f) return;
+        state.reachVoiceUrls[k] = URL.createObjectURL(f); state.reachVoiceNames[k] = f.name;
+        document.getElementById(`reach-voice-status-${k}`).textContent = f.name;
+        saveBlobToDB(`reach_voice_${k}`, f, f.name);
+      }));
+    }
+
+    function init() {
+      cacheElements();
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      initMediaUI();
+      loadAllFromDB();
+      applyFonts();
+
+      el.apiKeyInput.value = state.apiKey;
+      el.demoModeToggle.checked = state.demoMode;
+      el.countdownSlider.value = state.countdownSec; el.countdownVal.textContent = state.countdownSec;
+      el.dangerProbSlider.value = state.dangerProb; el.dangerProbVal.textContent = state.dangerProb;
+      el.slotWinProbSlider.value = state.slotWinProb; el.slotWinProbVal.textContent = state.slotWinProb;
+      el.restrictChannelsToggle.checked = state.restrictNotMmdChannels;
+
+      el.muteBtn.addEventListener('click', () => {
+        state.isMuted = !state.isMuted;
+        el.muteIcon.textContent = state.isMuted ? '🔇' : '🔊';
+        el.muteText.textContent = state.isMuted ? '音OFF' : '音ON';
+      });
+      el.apiKeyInput.addEventListener('input', (e) => { state.apiKey = e.target.value.trim(); localStorage.setItem('kimetsu_mmd_api_key', state.apiKey); });
+      el.demoModeToggle.addEventListener('change', (e) => { state.demoMode = e.target.checked; localStorage.setItem('kimetsu_mmd_demo_mode', String(state.demoMode)); });
+      el.toggleKeyVis.addEventListener('click', () => { const pw = el.apiKeyInput.type === 'password'; el.apiKeyInput.type = pw ? 'text' : 'password'; el.toggleKeyVis.textContent = pw ? '隠す' : '表示'; });
+      el.countdownSlider.addEventListener('input', (e) => { state.countdownSec = Number(e.target.value); el.countdownVal.textContent = state.countdownSec; localStorage.setItem('kimetsu_mmd_cd_sec', state.countdownSec); });
+      el.dangerProbSlider.addEventListener('input', (e) => { state.dangerProb = Number(e.target.value); el.dangerProbVal.textContent = state.dangerProb; localStorage.setItem('kimetsu_mmd_danger_prob', state.dangerProb); });
+      el.slotWinProbSlider.addEventListener('input', (e) => { state.slotWinProb = Number(e.target.value); el.slotWinProbVal.textContent = state.slotWinProb; localStorage.setItem('kimetsu_mmd_slot_win_prob', state.slotWinProb); });
+      el.restrictChannelsToggle.addEventListener('change', (e) => { state.restrictNotMmdChannels = e.target.checked; localStorage.setItem('kimetsu_mmd_restrict_channels', String(state.restrictNotMmdChannels)); });
+
+      document.querySelectorAll('.draw-mode-btn').forEach((btn) => btn.addEventListener('click', () => {
+        state.drawMode = btn.dataset.drawMode;
+        localStorage.setItem('kimetsu_mmd_draw_mode', state.drawMode);
+        document.querySelectorAll('.draw-mode-btn').forEach((b) => b.classList.toggle('border-cyan-400', b.dataset.drawMode === state.drawMode));
+      }));
+
+      el.refreshCacheBtn.addEventListener('click', async () => {
+        if (state.demoMode || !state.apiKey) return showMessage('APIキーを入力し、デモモードをOFFにしてください。', 'error');
+        showMessage('YouTube APIから動画リストを取得中...', 'info');
+        try {
+          await fetchAllCandidates();
+          showMessage(`取得完了！ MMD: ${state.cache.mmd.length}件 / NotMMD(ゲームのみ): ${state.cache.notMmd.length}件`, 'success');
+        } catch (e) { showMessage(`取得エラー: ${e.message}`, 'error'); }
+      });
+
+      el.spinBtn.addEventListener('click', startGachaSequence);
+      el.backBtn.addEventListener('click', returnToTop);
+      el.retryBtn.addEventListener('click', startGachaSequence);
+      el.cancelRedirectBtn.addEventListener('click', cancelRedirect);
+      el.goNowBtn.addEventListener('click', (e) => {
+        if (state.currentIsDanger) {
+          e.preventDefault();
+          cancelRedirect();
+          el.dangerConfirmModal.classList.remove('hidden');
+        }
+      });
+      el.dangerModalStopBtn.addEventListener('click', () => { el.dangerConfirmModal.classList.add('hidden'); cancelRedirect(); });
+      el.dangerModalProceedBtn.addEventListener('click', () => { el.dangerConfirmModal.classList.add('hidden'); cancelRedirect(); });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
